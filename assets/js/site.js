@@ -13,21 +13,15 @@
   };
   const HELLO = 'Hi Ali, I found your portfolio and I\u2019d like to talk about a project.';
 
-  const P = 'assets/project-image/';
-  const mk = (platform, dir, list) => list.map(([name, file]) => ({ name, platform, src: encodeURI(P + dir + file) }));
   const PROJECTS = {
-    shopify: mk('Shopify', '', [
-      ['Marsh Pine', 'marsh-pine.webp'], ['Elme Studios', 'elmestudios.webp'], ['Baldii Store', 'baldii-store.webp'],
-      ['Nutrissify Wellness', 'nutrissifywellness.webp'], ['Bling It On Brenda', 'blingitonbrenda.webp'], ['Kuro Studio', 'kurostudio.webp'],
-      ['Carcraft', 'Carcraft.webp'], ['Plugged Labs', 'plugged-labs.webp'], ['Excite Daily', 'excitedaily.webp'],
-      ['Phoenix Learning Group', 'phoenixlearninggroup.webp'], ['Kamal Prints', 'sidelinestudio-co-myshopify.webp'], ['Steel 23', 'steel23.webp'],
-      ['Baarco', 'baarco-co-za.webp'], ['Treedem Sports', 'treedemsports.webp']
-    ]),
-    wix: mk('Wix', 'wix/', []),
-    wordpress: mk('WordPress', 'wordpress/', [])
+    shopify: [
+      { name: 'Trustash', platform: 'Shopify App', src: 'assets/img/work/thumb1.jpg' },
+      { name: 'Packdash', platform: 'Shopify App', src: 'assets/img/work/thumb2.jpg' }
+    ],
+    wix: [],
+    wordpress: []
   };
-  PROJECTS.featured = ['Marsh Pine', 'Elme Studios', 'Baldii Store', 'Kamal Prints', 'Steel 23', 'Baarco']
-    .map(n => PROJECTS.shopify.find(p => p.name === n)).filter(Boolean);
+  PROJECTS.featured = PROJECTS.shopify.slice();
 
   const I = {
     arrow: '<path d="M7 17 17 7M8 7h9v9"/>', right: '<path d="M5 12h14m-6-6 6 6-6 6"/>', up: '<path d="m6 14 6-6 6 6"/>',
@@ -307,5 +301,20 @@
       b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .28}px)`; });
       b.addEventListener('pointerleave', () => { b.style.transform = ''; });
     });
+  }
+
+  /* ---------- role typed.js ---------- */
+  const typedEl = document.getElementById('typed-role');
+  if (typedEl && typeof Typed !== 'undefined' && !reduce) {
+    new Typed(typedEl, {
+      strings: ['Shopify App Developer', 'Shopify Theme Developer'],
+      typeSpeed: 60,
+      backSpeed: 40,
+      backDelay: 1800,
+      loop: true,
+      cursorChar: '|',
+    });
+  } else if (typedEl) {
+    typedEl.textContent = 'Shopify App Developer';
   }
 })();
