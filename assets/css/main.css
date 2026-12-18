@@ -209,8 +209,12 @@ input:focus,textarea:focus{outline:0;border-color:var(--gold-lt);box-shadow:0 0 
 .tabs a:hover{border-color:var(--gold-lt)}.tabs a.on{background:var(--mg2);color:#1a0e00;border-color:var(--gold-lt);box-shadow:0 2px 0 var(--gold-dk),inset 0 1px 0 rgba(255,232,160,.25)}
 .tabs small{opacity:.6;margin-left:6px}
 .work{padding-top:20px}
-[data-page=shopify] .work .grid,[data-page=home] #work .grid{grid-template-columns:repeat(2,1fr)}
+[data-page=shopify] .work .grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+[data-page=shopify] .work .card[data-type=app]{grid-column:span 3}
+[data-page=shopify] .work .card[data-type=store]{grid-column:span 2}
 .card[data-type=store] .shot{height:460px}
+[data-page=shopify] .work .card[data-type=store] .shot{height:auto;aspect-ratio:4/3}
+[data-page=home] #work .grid{grid-template-columns:repeat(2,1fr)}
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.94);display:none;flex-direction:column;backdrop-filter:blur(8px)}
 .lb.open{display:flex}
@@ -289,12 +293,17 @@ body[data-page=home]:not(.go) :is(.fx,.ch,.portrait){animation-play-state:paused
 .portrait{justify-self:center;width:min(88%,420px);margin-top:20px}
 .sv{grid-template-columns:1fr}
 .plat{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(2,1fr)}
+[data-page=shopify] .work .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-page=shopify] .work .card[data-type=app],
+[data-page=shopify] .work .card[data-type=store]{grid-column:auto}
 .proc .wrap.pw{grid-template-columns:1fr}.stk{position:static}
 .fg{grid-template-columns:1fr 1fr}
 }
 @media(max-width:640px){
 .wrap{width:calc(100% - 36px)}
-.plat,.grid,.f2,.fg{grid-template-columns:1fr}.steps{padding-left:70px}.step::before{left:-70px;width:46px;height:46px}.steps::before,.steps::after{left:22px}
+.plat,.grid,.f2,.fg{grid-template-columns:1fr}
+[data-page=shopify] .work .grid{grid-template-columns:1fr}
+.steps{padding-left:70px}.step::before{left:-70px;width:46px;height:46px}.steps::before,.steps::after{left:22px}
 .stats div+div{padding-left:14px}.stats div{padding:20px 0}
 details p{padding-right:0}
 .tag{padding:9px 13px}.tag b{font-size:1.2rem}

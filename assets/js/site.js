@@ -163,7 +163,7 @@
         b.type = 'button';
       }
       b.className = 'card'; b.setAttribute('aria-label', p.url ? `Visit ${p.name}` : `Preview ${p.name}`); b.dataset.type = p.url ? 'store' : 'app';
-      b.innerHTML = `<div class="shot"${p.url ? ' style="height:460px"' : ''}><img src="${p.src}" alt="${p.name} website preview" loading="lazy"><span class="chip">${p.url ? 'Visit store' : 'View full page'}</span></div><h3>${p.name}<small>${p.platform}</small></h3>`;
+      b.innerHTML = `<div class="shot"><img src="${p.src}" alt="${p.name} website preview" loading="lazy"><span class="chip">${p.url ? 'Visit store' : 'View full page'}</span></div><h3>${p.name}<small>${p.platform}</small></h3>`;
       const im = b.querySelector('img'), w = b.querySelector('.shot');
       const go = () => {
         const d = (im.complete ? im.offsetHeight : im.naturalHeight * (w.clientWidth / im.naturalWidth)) - w.clientHeight;
