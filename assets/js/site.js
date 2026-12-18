@@ -16,7 +16,13 @@
   const PROJECTS = {
     shopify: [
       { name: 'Trustash', platform: 'Shopify App', src: 'assets/img/work/thumb1.jpg' },
-      { name: 'Packdash', platform: 'Shopify App', src: 'assets/img/work/thumb2.jpg' }
+      { name: 'Packdash', platform: 'Shopify App', src: 'assets/img/work/thumb2.jpg' },
+      { name: 'TFurEase', platform: 'Shopify Store', src: 'assets/img/work/thumb3.png', url: 'https://nv0dgj-yr.myshopify.com/' },
+      { name: 'Wynwood Blvd', platform: 'Shopify Store', src: 'assets/img/work/thumb4.png', url: 'https://www.wynwoodblvd.com/' },
+      { name: 'Vinabella', platform: 'Shopify Store', src: 'assets/img/work/thumb5.png', url: 'https://vinabella.com/' },
+      { name: 'Primetyme Fitness', platform: 'Shopify Store', src: 'assets/img/work/thumb6.png', url: 'https://primetyme-fitness.myshopify.com/' },
+      { name: 'Organic Amber', platform: 'Shopify Store', src: 'assets/img/work/thumb7.png', url: 'https://organicamber.us/' },
+      { name: 'Wildline', platform: 'Shopify Store', src: 'assets/img/work/thumb8.png', url: 'https://wildline.com/' }
     ],
     wix: [],
     wordpress: []
@@ -148,15 +154,25 @@
       return;
     }
     list.forEach((p, i) => {
-      const b = document.createElement('button');
-      b.className = 'card'; b.type = 'button'; b.setAttribute('aria-label', `Preview ${p.name}`);
-      b.innerHTML = `<div class="shot"><img src="${p.src}" alt="${p.name} website preview" loading="lazy"><span class="chip">View full page</span></div><h3>${p.name}<small>${p.platform}</small></h3>`;
+      let b;
+      if (p.url) {
+        b = document.createElement('a');
+        b.href = p.url; b.target = '_blank'; b.rel = 'noopener noreferrer';
+      } else {
+        b = document.createElement('button');
+        b.type = 'button';
+      }
+      b.className = 'card'; b.setAttribute('aria-label', p.url ? `Visit ${p.name}` : `Preview ${p.name}`); b.dataset.type = p.url ? 'store' : 'app';
+      b.innerHTML = `<div class="shot"${p.url ? ' style="height:460px"' : ''}><img src="${p.src}" alt="${p.name} website preview" loading="lazy"><span class="chip">${p.url ? 'Visit store' : 'View full page'}</span></div><h3>${p.name}<small>${p.platform}</small></h3>`;
       const im = b.querySelector('img'), w = b.querySelector('.shot');
-      const go = () => { const d = im.offsetHeight - w.clientHeight; if (d > 0) { im.style.transitionDuration = Math.min(Math.max(d / 260, 2.5), 9) + 's'; im.style.transform = `translateY(-${d}px)`; } };
+      const go = () => {
+        const d = (im.complete ? im.offsetHeight : im.naturalHeight * (w.clientWidth / im.naturalWidth)) - w.clientHeight;
+        if (d > 0) { im.style.transitionDuration = Math.min(Math.max(d / 260, 2.5), 9) + 's'; im.style.transform = `translateY(-${d}px)`; }
+      };
       const back = () => { im.style.transitionDuration = '.8s'; im.style.transform = ''; };
       b.addEventListener('mouseenter', go); b.addEventListener('mouseleave', back);
       b.addEventListener('focus', go); b.addEventListener('blur', back);
-      b.addEventListener('click', () => openLb(list, i, b));
+      if (!p.url) b.addEventListener('click', () => openLb(list, i, b));
       grid.append(b);
     });
   });
