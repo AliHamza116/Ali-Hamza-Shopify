@@ -8,7 +8,7 @@
     whatsapp: '923117192869',            // country code + number, no "+" or spaces
     email: 'alihamzastack@gmail.com',
     phone: '+92 311 7192869',
-    location: 'Faisalabad, Pakistan',
+    location: 'Lahore, Pakistan',
     website: 'https://www.alihamzadev.me'
   };
   const HELLO = 'Hi Ali, I found your portfolio and I\u2019d like to talk about a project.';
@@ -72,7 +72,7 @@
     <div class="ft"><div class="wrap">
       <div class="fg">
         <div><a class="logo" href="index.html">ALI HAMZA<i>.</i></a>
-          <p class="about-t">Shopify App &amp; Theme Developer building scalable storefronts and merchant tools with Liquid, React, and Node.js.</p>
+          <p class="about-t">Shopify Developer building scalable storefronts and merchant solutions with Liquid, React and latest technology.</p>
           <span class="live"><b></b>Open for new projects</span></div>
         <div><h4>Navigation</h4><ul>
           <li><a href="${h('services')}">Services</a></li><li><a href="${h('about')}">About</a></li><li><a href="${h('work')}">Projects</a></li><li><a href="${h('contact')}">Contact</a></li></ul></div>
