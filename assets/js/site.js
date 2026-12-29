@@ -8,7 +8,7 @@
     whatsapp: '923117192869',            // country code + number, no "+" or spaces
     email: 'alihamzastack@gmail.com',
     phone: '+92 311 7192869',
-    location: 'Lahore, Pakistan',
+    location: 'Faisalabad, Pakistan',
     website: 'https://www.alihamzadev.me'
   };
   const HELLO = 'Hi Ali, I found your portfolio and I\u2019d like to talk about a project.';
@@ -77,7 +77,7 @@
         <div><h4>Navigation</h4><ul>
           <li><a href="${h('services')}">Services</a></li><li><a href="${h('about')}">About</a></li><li><a href="${h('work')}">Projects</a></li><li><a href="${h('contact')}">Contact</a></li></ul></div>
         <div><h4>Portfolio</h4><ul>
-          <li><a href="shopify-builds.html">Shopify builds</a></li><li><a href="assets/ALI-HAMZA-SHOPIFY.pdf" download>Download CV</a></li><li><a href="${CONFIG.website}" target="_blank" rel="noopener">alihamzadev.me</a></li><li><a href="https://www.linkedin.com/in/alihamzaawan/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+          <li><a href="shopify-builds.html">Shopify builds</a></li><li><a href="assets/ALI-HAMZA-SHOPIFY.pdf?v=cv-download-1" download="Ali-Hamza-CV.pdf">Download CV</a></li><li><a href="${CONFIG.website}" target="_blank" rel="noopener">alihamzadev.me</a></li><li><a href="https://www.linkedin.com/in/alihamzaawan/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
         <div><h4>Contact</h4><ul>
           <li><a href="tel:${CONFIG.phone.replace(/\s/g, '')}">${CONFIG.phone}</a></li>
           <li><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></li>
@@ -107,6 +107,31 @@
   burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
   document.querySelectorAll('#nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  /* ---------- FAQ topic tabs ---------- */
+  const faqTabs = [...document.querySelectorAll('#faq [role="tab"]')];
+  const showFaq = selected => {
+    faqTabs.forEach(tab => {
+      const active = tab === selected;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+    });
+  };
+  faqTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => showFaq(tab));
+    tab.addEventListener('keydown', e => {
+      let next;
+      if (e.key === 'ArrowRight') next = faqTabs[(index + 1) % faqTabs.length];
+      if (e.key === 'ArrowLeft') next = faqTabs[(index - 1 + faqTabs.length) % faqTabs.length];
+      if (e.key === 'Home') next = faqTabs[0];
+      if (e.key === 'End') next = faqTabs[faqTabs.length - 1];
+      if (!next) return;
+      e.preventDefault();
+      showFaq(next);
+      next.focus();
+    });
+  });
 
   if (home) {
     const links = [...document.querySelectorAll('#nav a[data-k]')];
