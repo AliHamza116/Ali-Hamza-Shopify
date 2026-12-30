@@ -41,19 +41,19 @@
   const waLink = (t = HELLO) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
   const page = document.body.dataset.page || 'home';
   const home = page === 'home';
-  const h = id => home ? '#' + id : 'index.html#' + id;
+  const h = id => '#' + id;
 
   /* ---------- header ---------- */
   const header = document.createElement('header');
   header.className = 'hd';
   header.innerHTML = `<div class="wrap">
-    <a class="logo" href="index.html" aria-label="Ali Hamza \u2014 home">ALI HAMZA<i>.</i></a>
+    <a class="logo" href="#top" aria-label="Ali Hamza \u2014 home">ALI HAMZA<i>.</i></a>
     <ul class="nav" id="nav">
-      <li><a href="${home ? '#top' : 'index.html'}" data-k="home">Home</a></li>
-      <li class="dd"><a class="dd-t ${['shopify'].includes(page) ? 'on' : ''}" href="${h('work')}" data-k="work">Portfolio ${icon('next').replace('class="ico"', 'class="ico" style="transform:rotate(90deg);width:.8em"')}</a>
-        <div class="sub"><a href="shopify-builds.html">Shopify builds ${icon('arrow')}</a></div></li>
+      <li><a href="#top" data-k="home">Home</a></li>
+      <li><a href="${h('work')}" data-k="work">Portfolio</a></li>
       <li><a href="${h('services')}" data-k="services">Services</a></li>
       <li><a href="${h('about')}" data-k="about">About</a></li>
+      <li><a href="${h('resume')}" data-k="resume">Resume</a></li>
       <li><a href="${h('contact')}" data-k="contact">Contact</a></li>
     </ul>
     <a class="btn btn-lime" data-wa target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp}">Contact Me</a>
@@ -71,13 +71,13 @@
     </div></div>
     <div class="ft"><div class="wrap">
       <div class="fg">
-        <div><a class="logo" href="index.html">ALI HAMZA<i>.</i></a>
+        <div><a class="logo" href="#top">ALI HAMZA<i>.</i></a>
           <p class="about-t">Shopify Developer building scalable storefronts and merchant solutions with Liquid, React and latest technology.</p>
           <span class="live"><b></b>Open for new projects</span></div>
         <div><h4>Navigation</h4><ul>
-          <li><a href="${h('services')}">Services</a></li><li><a href="${h('about')}">About</a></li><li><a href="${h('work')}">Projects</a></li><li><a href="${h('contact')}">Contact</a></li></ul></div>
+          <li><a href="${h('services')}">Services</a></li><li><a href="${h('about')}">About</a></li><li><a href="${h('resume')}">Resume</a></li><li><a href="${h('work')}">Projects</a></li><li><a href="${h('contact')}">Contact</a></li></ul></div>
         <div><h4>Portfolio</h4><ul>
-          <li><a href="shopify-builds.html">Shopify builds</a></li><li><a href="assets/ALI-HAMZA-SHOPIFY.pdf?v=cv-download-1" download="Ali-Hamza-CV.pdf">Download CV</a></li><li><a href="${CONFIG.website}" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/alihamzaawan/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+          <li><a href="${h('work')}">Shopify builds</a></li><li><a href="assets/ALI-HAMZA-SHOPIFY.pdf?v=cv-download-1" download="Ali-Hamza-CV.pdf">Download CV</a></li><li><a href="${CONFIG.website}" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/alihamzaawan/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
         <div><h4>Contact</h4><ul>
           <li><a href="tel:${CONFIG.phone.replace(/\s/g, '')}">${CONFIG.phone}</a></li>
           <li><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></li>
@@ -138,7 +138,7 @@
     const so = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) links.forEach(l => l.classList.toggle('on', l.dataset.k === e.target.id || (e.target.id === 'hero-s' && l.dataset.k === 'home')));
     }), { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('#hero-s,#services,#work,#about,#contact').forEach(s => so.observe(s));
+    document.querySelectorAll('#hero-s,#services,#work,#about,#resume,#contact').forEach(s => so.observe(s));
   }
 
   /* ---------- project cards + lightbox ---------- */

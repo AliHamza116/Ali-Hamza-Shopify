@@ -1,0 +1,57 @@
+/* Resume layout migrated from alihamzadev.me; colors and type use the host theme. */
+.resume-heading{padding-block:32px;border-block:1px solid var(--line);margin-bottom:56px}
+.resume-heading p{color:var(--gold-lt);font-size:.875rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin-bottom:8px}
+.resume-layout{display:flex;flex-direction:column;gap:60px}
+.resume-tabs{display:flex;flex-direction:column;gap:24px;width:100%;max-width:380px;margin-inline:auto;padding:4px}
+.resume-tab{min-height:48px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--ink3);font-size:1rem;font-weight:600;line-height:1.5;transition:background .25s,color .25s,border-color .25s}
+.resume-tab:hover{border-color:var(--gold-lt)}
+.resume-tab[aria-selected="true"]{background:var(--mg2);border-color:var(--gold-lt);color:#1a0e00;font-weight:800;box-shadow:0 2px 0 var(--gold-dk)}
+.resume-content{width:100%;min-width:0;min-height:70vh}
+.resume-panel{display:flex;flex-direction:column;gap:30px;min-height:480px;text-align:center;animation:resume-enter .2s var(--ease)}
+.resume-panel[hidden]{display:none}
+.resume-panel h3{font-size:2.25rem;font-weight:700;line-height:1.15}
+.resume-description,.resume-experience{width:100%;max-width:600px;margin-inline:auto;color:var(--mute)}
+.resume-experience{list-style:disc;padding-left:20px;line-height:2}
+.resume-experience li+li{margin-top:12px}
+.resume-experience li::marker,.resume-company{color:var(--gold-lt)}
+.resume-position{color:var(--white)}
+.resume-education-scroll{height:400px;overflow:auto;scrollbar-gutter:stable;padding:4px}
+.resume-education-list{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
+.resume-education-list li{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:184px;padding:24px 40px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,var(--ink3),var(--ink2))}
+.resume-date{color:var(--gold-lt)}
+.resume-education-list h4{font-size:1.25rem;font-weight:500;line-height:1.4;min-height:60px;max-width:260px}
+.resume-grade{color:var(--mute);font-size:.875rem}
+.resume-institution{display:flex;align-items:center;gap:12px;color:var(--mute)}
+.resume-institution::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--gold-lt)}
+.resume-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.resume-skill{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:150px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,var(--ink3),var(--ink2));transition:color .3s,border-color .3s}
+.resume-skill:hover,.resume-skill:focus-visible{color:var(--gold-lt);border-color:var(--gold-lt)}
+.resume-skill svg{width:60px;height:60px;fill:currentColor}
+.resume-skill-label{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:2;max-width:180px;width:max-content;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--ink2);color:var(--white);font-size:.875rem;text-transform:capitalize;opacity:0;visibility:hidden;transition:opacity .15s}
+.resume-skill-label::after{content:"";position:absolute;top:100%;left:0;width:100%;height:9px}
+.resume-skill:not(.tooltip-dismissed):is(:hover,:focus-visible) .resume-skill-label{opacity:1;visibility:visible}
+.resume-info{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;width:100%;max-width:700px;margin-inline:auto}
+.resume-info>div{display:flex;align-items:baseline;justify-content:center;gap:8px 16px;flex-wrap:wrap;min-width:0}
+.resume-info dt{color:var(--mute)}
+.resume-info dd{font-size:1.25rem;overflow-wrap:anywhere;min-width:0}
+@keyframes resume-enter{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(min-width:640px){.resume-skills{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:768px){.resume-skills{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:960px){
+  .resume-education-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .resume-education-list li{align-items:flex-start;text-align:left}
+}
+@media(min-width:1200px){
+  .resume-layout{flex-direction:row;align-items:flex-start}
+  .resume-tabs{flex:0 0 380px;margin:0}
+  .resume-panel{text-align:left}
+  .resume-description,.resume-experience{margin-inline:0}
+  .resume-skills{gap:30px}
+  .resume-info{grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:0}
+  .resume-info>div{justify-content:flex-start}
+}
+@media(hover:none){
+  .resume-skill{flex-direction:column;gap:12px}
+  .resume-skill-label{position:static;transform:none;max-width:100%;width:auto;padding:0 4px;background:none;border:0;opacity:1;visibility:visible}
+}
+@media(prefers-reduced-motion:reduce){.resume-panel{animation:none}}

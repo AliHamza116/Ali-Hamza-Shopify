@@ -56,11 +56,8 @@ h2{font-size:clamp(2.2rem,5.2vw,4.1rem)}
 .logo{font-weight:800;letter-spacing:-.03em;font-size:1.25rem}.logo i{background:var(--mg);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:normal}
 .nav{display:flex;gap:6px;align-items:center}
 .nav>li{position:relative}
-.nav a,.nav .dd-t{display:flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;font-weight:600;font-size:.95rem;color:var(--mute);transition:color .2s,background .2s}
-.nav a:hover,.nav .dd-t:hover,.nav a.on,.nav .dd-t.on{color:#fff}.nav a.on,.nav .dd-t.on{background:rgba(232,184,75,.08)}
-.sub{position:absolute;top:100%;left:0;min-width:230px;padding:10px;margin-top:6px;background:linear-gradient(160deg,#1a1406,#0e0b04);border:1px solid rgba(232,184,75,.2);border-radius:18px;opacity:0;visibility:hidden;transform:translateY(8px);transition:.25s var(--ease)}
-.dd:hover .sub,.dd:focus-within .sub{opacity:1;visibility:visible;transform:none}
-.sub a{border-radius:12px;color:#fff;justify-content:space-between}.sub a:hover{background:var(--mg2);color:#1a0e00}
+.nav a{display:flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;font-weight:600;font-size:.95rem;color:var(--mute);transition:color .2s,background .2s}
+.nav a:hover,.nav a.on{color:#fff}.nav a.on{background:rgba(232,184,75,.08)}
 .hd .btn{padding:11px 22px}
 .burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);place-items:center;position:relative}
 .burger i,.burger i::before,.burger i::after{display:block;width:18px;height:2px;background:#fff;position:absolute;transition:.3s var(--ease)}
@@ -205,21 +202,15 @@ input:focus,textarea:focus{outline:0;border-color:var(--gold-lt);box-shadow:0 0 
 .cp{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:26px;border-top:1px solid rgba(232,184,75,.1);color:var(--mute);font-size:.9rem}
 .up{position:fixed;right:22px;bottom:22px;width:50px;height:50px;border-radius:50%;background:var(--mg2);color:#1a0e00;display:grid;place-items:center;z-index:90;opacity:0;visibility:hidden;transform:translateY(12px);transition:.3s var(--ease);box-shadow:0 2px 0 var(--gold-dk),0 6px 28px rgba(201,146,42,.5),inset 0 1px 0 rgba(255,232,160,.3)}
 .up.show{opacity:1;visibility:visible;transform:none}.up:hover{background:var(--mg);box-shadow:0 2px 0 var(--gold-dk),0 8px 36px rgba(245,208,112,.55)}
-/* inner page hero */
-.ph-in{padding:170px 0 60px}
-.ph-in h1{font-size:clamp(3rem,8vw,7rem);letter-spacing:-.05em}
-.ph-in .lead{margin-top:22px}
-.crumb{display:flex;gap:10px;color:var(--mute);font-size:.9rem;margin-bottom:26px}.crumb a:hover{color:var(--gold-lt)}
 .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
 .tabs a{padding:11px 22px;border:1px solid rgba(232,184,75,.18);border-radius:999px;font-weight:700;font-size:.95rem;transition:.25s}
 .tabs a:hover{border-color:var(--gold-lt)}.tabs a.on{background:var(--mg2);color:#1a0e00;border-color:var(--gold-lt);box-shadow:0 2px 0 var(--gold-dk),inset 0 1px 0 rgba(255,232,160,.25)}
 .tabs small{opacity:.6;margin-left:6px}
-.work{padding-top:20px}
-[data-page=shopify] .work .grid,[data-page=home] #work .grid{grid-template-columns:repeat(6,minmax(0,1fr))}
-[data-page=shopify] .work .card[data-type=app],[data-page=home] #work .card[data-type=app]{grid-column:span 3}
-[data-page=shopify] .work .card[data-type=store],[data-page=home] #work .card[data-type=store]{grid-column:span 2}
+[data-page=home] #work .grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+[data-page=home] #work .card[data-type=app]{grid-column:span 3}
+[data-page=home] #work .card[data-type=store]{grid-column:span 2}
 .card[data-type=store] .shot{height:460px}
-[data-page=shopify] .work .card[data-type=store] .shot,[data-page=home] #work .card[data-type=store] .shot{height:auto;aspect-ratio:4/3}
+[data-page=home] #work .card[data-type=store] .shot{height:auto;aspect-ratio:4/3}
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.94);display:none;flex-direction:column;backdrop-filter:blur(8px)}
 .lb.open{display:flex}
@@ -291,23 +282,20 @@ body[data-page=home]:not(.go) :is(.fx,.ch,.portrait){animation-play-state:paused
 .menu-open{overflow:hidden}
 .menu-open .hd,.hd.stuck{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--ink)}
 .menu-open .nav{display:flex;position:fixed;inset:78px 0 0;flex-direction:column;align-items:stretch;gap:4px;padding:24px;background:var(--ink);overflow:auto}
-.menu-open .nav a,.menu-open .dd-t{font-size:1.5rem;padding:16px 6px;color:#fff;border-radius:0;border-bottom:1px solid var(--line)}
-.menu-open .sub{position:static;opacity:1;visibility:visible;transform:none;background:none;border:0;padding:0 0 0 16px;margin:0}
-.menu-open .sub a{font-size:1.15rem;color:var(--mute)}
+.menu-open .nav a{font-size:1.5rem;padding:16px 6px;color:#fff;border-radius:0;border-bottom:1px solid var(--line)}
 .hero>.wrap:first-child,.about .wrap,.ct .wrap{grid-template-columns:1fr}
 .portrait{justify-self:center;width:min(88%,420px);margin-top:20px}
 .sv{grid-template-columns:1fr}
 .plat{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(2,1fr)}
-[data-page=shopify] .work .grid,[data-page=home] #work .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-[data-page=shopify] .work .card[data-type=app],[data-page=home] #work .card[data-type=app],
-[data-page=shopify] .work .card[data-type=store],[data-page=home] #work .card[data-type=store]{grid-column:auto}
+[data-page=home] #work .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-page=home] #work .card[data-type=app],
+[data-page=home] #work .card[data-type=store]{grid-column:auto}
 .proc .wrap.pw{grid-template-columns:1fr}.stk{position:static}
 .fg{grid-template-columns:1fr 1fr}
 }
 @media(max-width:640px){
 .wrap{width:calc(100% - 36px)}
 .plat,.grid,.f2,.fg{grid-template-columns:1fr}
-[data-page=shopify] .work .grid{grid-template-columns:1fr}
 [data-page=home] #work .grid{grid-template-columns:1fr}
 .steps{padding-left:70px}.step::before{left:-70px;width:46px;height:46px}.steps::before,.steps::after{left:22px}
 .stats div+div{padding-left:14px}.stats div{padding:20px 0}
