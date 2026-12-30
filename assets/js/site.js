@@ -9,7 +9,7 @@
     email: 'alihamzastack@gmail.com',
     phone: '+92 311 7192869',
     location: 'Faisalabad, Pakistan',
-    website: 'https://www.alihamzadev.me'
+    website: 'https://github.com/AliHamza116'
   };
   const HELLO = 'Hi Ali, I found your portfolio and I\u2019d like to talk about a project.';
 
@@ -77,7 +77,7 @@
         <div><h4>Navigation</h4><ul>
           <li><a href="${h('services')}">Services</a></li><li><a href="${h('about')}">About</a></li><li><a href="${h('work')}">Projects</a></li><li><a href="${h('contact')}">Contact</a></li></ul></div>
         <div><h4>Portfolio</h4><ul>
-          <li><a href="shopify-builds.html">Shopify builds</a></li><li><a href="assets/ALI-HAMZA-SHOPIFY.pdf?v=cv-download-1" download="Ali-Hamza-CV.pdf">Download CV</a></li><li><a href="${CONFIG.website}" target="_blank" rel="noopener">alihamzadev.me</a></li><li><a href="https://www.linkedin.com/in/alihamzaawan/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+          <li><a href="shopify-builds.html">Shopify builds</a></li><li><a href="assets/ALI-HAMZA-SHOPIFY.pdf?v=cv-download-1" download="Ali-Hamza-CV.pdf">Download CV</a></li><li><a href="${CONFIG.website}" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/alihamzaawan/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
         <div><h4>Contact</h4><ul>
           <li><a href="tel:${CONFIG.phone.replace(/\s/g, '')}">${CONFIG.phone}</a></li>
           <li><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></li>

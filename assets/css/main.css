@@ -75,8 +75,9 @@ h2{font-size:clamp(2.2rem,5.2vw,4.1rem)}
 .hi{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid rgba(232,184,75,.22);border-radius:999px;color:var(--mute);font-size:.92rem;margin-bottom:28px}
 .hi b{width:8px;height:8px;border-radius:50%;background:var(--gold-lt);animation:ping 2.2s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(232,184,75,.9)}70%,100%{box-shadow:0 0 0 10px rgba(232,184,75,0)}}
-.hero h1{font-size:clamp(3.6rem,9.4vw,8.6rem);line-height:.88;letter-spacing:-.055em}
-.hero h1 .l{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.hero h1{font-size:clamp(3.2rem,7.4vw,7.2rem);line-height:.88;letter-spacing:-.055em;white-space:nowrap}
+.hero h1 .l{display:inline-block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.hero h1 .l:first-child{margin-right:.16em}
 .ch{display:inline-block;transform:translateY(110%);animation:up 1s var(--ease) forwards;animation-delay:calc(var(--i)*45ms + .05s)}
 @keyframes up{to{transform:none}}
 .role{font-size:clamp(1.15rem,2vw,1.55rem);font-weight:700;letter-spacing:-.02em;margin:26px 0 14px;max-width:24em}
@@ -313,6 +314,8 @@ body[data-page=home]:not(.go) :is(.fx,.ch,.portrait){animation-play-state:paused
 details p{padding-right:0}
 .tag{padding:9px 13px}.tag b{font-size:1.2rem}
 .hero{padding-top:104px}
+.hero>.wrap:first-child>.portrait{grid-row:1}
+.hero>.wrap:first-child>div:first-child{grid-row:2}
 .up{right:14px;bottom:14px}
 }
 @media(prefers-reduced-motion:reduce){
