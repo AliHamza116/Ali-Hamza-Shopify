@@ -17,12 +17,12 @@
     shopify: [
       { name: 'Trustash', platform: 'Shopify App', src: 'assets/img/work/thumb1.jpg' },
       { name: 'Packdash', platform: 'Shopify App', src: 'assets/img/work/thumb2.jpg' },
-      { name: 'TFurEase', platform: 'Shopify Store', src: 'assets/img/work/thumb3.png', url: 'https://nv0dgj-yr.myshopify.com/' },
-      { name: 'Wynwood Blvd', platform: 'Shopify Store', src: 'assets/img/work/thumb4.png', url: 'https://www.wynwoodblvd.com/' },
-      { name: 'Vinabella', platform: 'Shopify Store', src: 'assets/img/work/thumb5.png', url: 'https://vinabella.com/' },
-      { name: 'Primetyme Fitness', platform: 'Shopify Store', src: 'assets/img/work/thumb6.png', url: 'https://primetyme-fitness.myshopify.com/' },
-      { name: 'Organic Amber', platform: 'Shopify Store', src: 'assets/img/work/thumb7.png', url: 'https://organicamber.us/' },
-      { name: 'Wildline', platform: 'Shopify Store', src: 'assets/img/work/thumb8.png', url: 'https://wildline.com/' }
+      { name: 'TFurEase', platform: 'Shopify Store', src: 'assets/img/work/thumb3.jpg', url: 'https://nv0dgj-yr.myshopify.com/' },
+      { name: 'Wynwood Blvd', platform: 'Shopify Store', src: 'assets/img/work/thumb4.jpg', url: 'https://www.wynwoodblvd.com/' },
+      { name: 'Vinabella', platform: 'Shopify Store', src: 'assets/img/work/thumb5.jpg', url: 'https://vinabella.com/' },
+      { name: 'Primetyme Fitness', platform: 'Shopify Store', src: 'assets/img/work/thumb6.jpg', url: 'https://primetyme-fitness.myshopify.com/' },
+      { name: 'Organic Amber', platform: 'Shopify Store', src: 'assets/img/work/thumb7.jpg', url: 'https://organicamber.us/' },
+      { name: 'Wildline', platform: 'Shopify Store', src: 'assets/img/work/thumb8.jpg', url: 'https://wildline.com/' }
     ],
     wix: [],
     wordpress: []
